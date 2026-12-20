@@ -1,0 +1,12 @@
+[self-test PASS] planted failure 'wrong_3003_card=5' caught: CHECK FAILED: |repSet(3003)| expected 5, got 4
+[self-test PASS] planted failure 'false_central_binom_4^k' caught: CHECK FAILED: Central binomial bound 4^k <= C(2k,k) failed at k=1: 4 > 2
+[self-test PASS] planted failure 'false_prime_p=3_choose_2' caught: CHECK FAILED: Prime C(p,2) multiplicity-2 failed at p=3: [3]
+[self-test PASS] planted failure 'false_lind_shifted_n' caught: CHECK FAILED: Lind binomial ratio failed at i=1: n=14, k=5
+SELF-TEST RESULT: ALL 4 PLANTED FAILURES CAUGHT
+[OK] strict row & column monotonicity verified for n <= 60
+[OK] cutoff reduction verified for 0 <= a <= 5000
+[OK] exact witnesses t=1..4, anti-monotonicity, and minimality of 3003 verified up to a <= 30000
+[OK] Singmaster log2 and 1+log3(a/2) upper bounds verified for k <= 100 and a <= 30000
+[OK] prime exact multiplicity-1 (p <= 500) and C(p,2), C(p+1,2) multiplicity-2 (5 <= p <= 200) verified
+[OK] Lind infinite family & Cassini identities verified for i <= 60 (exact comb for i <= 5)
+CHECK-FIRST RESULT: PASS

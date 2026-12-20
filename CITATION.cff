@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Lean 4 Partial Formalization and Bounded Collision Searches (Erdős Problem #849)"
+type: software
+version: "0.1.0"
+date-released: "2026-12-20"
+license: "Apache-2.0"
+repository-code: "https://github.com/rolottr/erdos-849-binomial-multiplicity"
+authors:
+  - given-names: "Nicolas Fernando"
+    family-names: "Martini"
+    email: "nmartini.dev@gmail.com"
+    alias: "rolottr"
+abstract: >-
+  Lean 4 formalization of structural multiplicity bounds, Singmaster logarithmic upper
+  bounds, exact realization for 1 <= t <= 4, minimality of 3003 for multiplicity >= 4,
+  and three infinite families (multiplicity 1, 2, and Lind's >= 3 family) for Erdős
+  Problem #849, accompanied by bounded exact C collision searches and Lucas-sieve scripts.
+  The general realization conjecture (t >= 5) and Singmaster's conjecture remain open.
+keywords:
+  - Erdős problems
+  - Erdős #849
+  - Singmaster conjecture
+  - Lean 4
+  - binomial coefficients

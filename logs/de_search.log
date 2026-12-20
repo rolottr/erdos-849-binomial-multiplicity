@@ -1,0 +1,17 @@
+DE_HIT_EXACT d=2 e=1 n=6 k=1 pair=(6,1)==(4,2)
+SUMMARY_EXACT d=2 e=1 n_max=100000000 hits=1
+SUMMARY_EXACT d=1 e=2 n_max=100000000 hits=0
+SUMMARY_EXACT d=3 e=1 n_max=20000000 hits=0
+SUMMARY_EXACT d=2 e=2 n_max=20000000 hits=0
+SUMMARY_EXACT d=1 e=3 n_max=20000000 hits=0
+SUMMARY_EXACT d=4 e=1 n_max=5000000 hits=0
+SUMMARY_EXACT d=3 e=2 n_max=5000000 hits=0
+SUMMARY_EXACT d=2 e=3 n_max=5000000 hits=0
+SUMMARY_EXACT d=1 e=4 n_max=5000000 hits=0
+DE_HIT_MOD d=5 e=1 n=10 k=1 pair=(10,1)==(5,2)
+DE_HIT_MOD d=6 e=1 n=16 k=2 pair=(16,2)==(10,3)
+DE_HIT_MOD d=9 e=1 n=15 k=1 pair=(15,1)==(6,2)
+DE_HIT_MOD d=11 e=2 n=21 k=2 pair=(21,2)==(10,4)
+DE_HIT_MOD d=14 e=1 n=21 k=1 pair=(21,1)==(7,2)
+DE_HIT_MOD d=14 e=2 n=20 k=1 pair=(20,1)==(6,3)
+DONE_DE deg3_n=1e8 deg4_n=2e7 deg5_n=5e6 gen_pairs=182 gen_n=500000 gen_hits=6 total_hits=7 elapsed=228.256s

@@ -1,0 +1,6 @@
+START k_min=5 bound=10^37 report_thresh=3
+HIT mult=4 a=3003 reps=[(a,1),(78,2),(15,5),(14,6)]
+HIT mult=3 a=11628 reps=[(a,1),(153,2),(19,5)]
+HIT mult=3 a=24310 reps=[(a,1),(221,2),(17,8)]
+HIT mult=3 a=61218182743304701891431482520 reps=[(a,1),(104,39),(103,40)]
+DONE k_min=5 bound=10^37 max_k=63 popped=70755921 unique=70755919 mult3=3 mult4=1 mult5plus=0 max_mult=4 max_mult_val=3003 elapsed=5.160s

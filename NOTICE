@@ -1,0 +1,6 @@
+Erdős Problem #849 — Lean 4 Partial Formalization and Bounded Collision Searches
+Copyright 2026 Nicolas Fernando Martini
+
+The problem definition and target set follow google-deepmind/formal-conjectures
+(FormalConjectures/ErdosProblems/849.lean, commit e688457d92e4b8e29c5b1d9929df72c01d00191a),
+licensed under Apache-2.0.
