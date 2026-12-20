@@ -1,6 +1,6 @@
 # Erdős #849 · Known binomial multiplicities in Lean
 
-**Scope correction, 20 December 2026.** As [review ks2v5z](https://erdosproblemaday.com/submission/ks2v5z) observes, these are classical partial results. The contribution is a Lean formalization, now with an explicit bridge to the Formal Conjectures row set. The tracker independently enumerated coefficients through $10^{12}$. The larger searches below are exploratory.
+**Scope correction, 20 December 2026.** As [review ks2v5z](https://erdosproblemaday.com/submission/ks2v5z) observes, these are classical partial results. The contribution is a Lean formalization, now with an explicit bridge to the Formal Conjectures row set. The December review independently enumerated coefficients through $10^{12}$. The larger searches below are exploratory.
 
 For [Erdős #849](https://www.erdosproblems.com/849) we count **distinct rows** $n$ admitting $1 ≤ k$ and $2k ≤ n$ with $\binom{n}{k}=a$. Write $M(a)$ for this count. Symmetric positions count once and the outside edges are excluded. For example, $M(3003)=4$ from rows 14, 15, 78 and 3003.
 
@@ -37,7 +37,7 @@ Realization for $t ≥ 5$ remains open. Neither the general realization question
 
 - Singmaster (1971) gave logarithmic bounds. [Abbott, Erdős and Hanson (1974)](https://combinatorica.hu/~p_erdos/1974-23.pdf) discuss stronger estimates and the classical 3003 example in the full triangle. Kane (2007) further studied upper bounds.
 - [Lind (1968)](https://www.fq.math.ca/Scanned/6-3/lind.pdf) and [Singmaster (1975)](https://www.fq.math.ca/Scanned/13-4/singmaster.pdf) give the Fibonacci construction. See also [A003015](https://oeis.org/A003015) and [A003016](https://oeis.org/A003016).
-- The [July tracker report](https://erdosproblemaday.com/report/849) discusses Blokhuis, Brouwer and de Weger's work on collisions and checks triangular-number collisions with columns 7 and 9 through 107 up to a triangular row cutoff of $10^{32}$. Our heap uses a coefficient cutoff. [FC PR 2963](https://github.com/google-deepmind/formal-conjectures/pull/2963) addressed a known-result variant.
+- The [July tracker report](https://erdosproblemaday.com/report/849) discusses Blokhuis, Brouwer and de Weger's work on collisions and checks triangular-number collisions with columns 7 and 9 through 107 up to a triangular row cutoff of $10^{32}$. Our heap uses a coefficient cutoff. The closed, unmerged [FC PR 2963](https://github.com/google-deepmind/formal-conjectures/pull/2963) addressed a known-result variant.
 
 ## Exploratory searches
 
@@ -48,7 +48,7 @@ The [December review](https://erdosproblemaday.com/submission/ks2v5z) found only
 | [Columns from 4, $a ≤ 10^{34}$](logs/heap_k4_1e34.log) | 718,121,437 | Only 3003 reported with $M(a) ≥ 4$ |
 | [Columns from 5, $a ≤ 10^{37}$](logs/heap_k5_1e37.log) | 70,755,921 | No hit with $M(a) ≥ 5$ |
 
-The lower columns are tested separately against heap values. Each fixed column contributes at most one row, so a value with multiplicity at least five must appear in some column at least five. The second run can miss a multiplicity-four value confined to columns 1–4. It does not extend the first observation to $10^{37}$. To repeat the two exploratory runs on a compiler with unsigned 128-bit support, compare the HIT lines and counts, ignoring elapsed time.
+The verification script does not compile or test the C heap program. In that program the lower columns are tested separately against heap values. Each fixed column contributes at most one row, so a value with multiplicity at least five must appear in some column at least five. The second run can miss a multiplicity-four value confined to columns 1–4. It does not extend the first observation to $10^{37}$. To repeat the two exploratory runs on a compiler with unsigned 128-bit support, compare the HIT lines and counts, ignoring elapsed time.
 
 ```sh
 cc -O3 search/search_849_heap.c -lm -o /tmp/heap849
@@ -79,10 +79,10 @@ grep -F "{n : ℕ | ∃ k ≥ 1, 2 * k ≤ n ∧ choose n k = a}" /tmp/fc849.lea
 
 The source comparison above checks the extraction. Lean checks the definitional equality and partial transfers. The gate log reports `INFO statement fidelity: not kernel-checked (no --bridge)` for the unrestricted question. The gate's `--bridge-target` mode would require a matching upstream theorem. The upstream question is unrestricted, so we audit the transfer declarations individually.
 
-**Evidence** · `checked_by: lean` · `settles: upstream-range` · `novelty: known-proof-formalization`. The companion searches remain outside this assessment.
+**Evidence** · `checked_by: lean` · **locally restricted range 1 ≤ t ≤ 4** (upstream asks the unrestricted question) · `novelty: known-proof-formalization`. The companion searches remain outside this assessment. The dated search covered the tracker, community database, Formal Conjectures, GitHub, Palomar, arXiv, Zenodo and OEIS. The optional general web-search hook was unconfigured.
 
 ## AI involvement
 
-Nicolas Fernando Martini (rolottr) is the author. Gemini Neon worked on the original project and Codex gpt-6.3-astra reviewed it. GLM 5.4 also checked the original statements. Codex gpt-6.3-astra prepared these corrections and bridges. Gemini 4 Neon independently translated the proposed statements. GLM 5.4 examined the Lean transfers in a blind review. No human mathematical review is claimed.
+Nicolas Fernando Martini (rolottr) is the author. Gemini Neon worked on the original project and Codex gpt-6.3-astra reviewed it. GLM 5.4 also checked the original statements. Codex gpt-6.3-astra prepared these corrections and bridges. Gemini 4 Neon High translated the Lean statements back into English without the proofs. A separate Gemini 4 Neon High review compared the Lean transfers with the pinned text and checked the wording. GLM 5.4 gave a provisional assessment of the transfers. No human mathematical review is claimed.
 
 Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for attribution and extraction details.
