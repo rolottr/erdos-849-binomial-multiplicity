@@ -4,7 +4,17 @@ cd "$(dirname "$0")"
 
 python3 scripts/lean_gate.py \
   --root . \
-  --module Erdos849.Main \
+  --module Erdos849 \
+  --theorem Erdos849.FC.rows_eq \
+  --theorem Erdos849.FC.realize \
+  --theorem Erdos849.FC.log_two \
+  --theorem Erdos849.FC.log_three \
+  --theorem Erdos849.FC.four \
+  --theorem Erdos849.FC.minimal \
+  --theorem Erdos849.FC.infinitely_many_one \
+  --theorem Erdos849.FC.infinitely_many_two \
+  --theorem Erdos849.FC.infinitely_many_at_least_three \
+  --module Erdos849.Bridge \
   --theorem Erdos849.erdos_849_le_four \
   --theorem Erdos849.repSet_two \
   --theorem Erdos849.repSet_six \

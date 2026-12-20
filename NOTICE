@@ -4,3 +4,10 @@ Copyright 2026 Nicolas Fernando Martini
 The problem definition and target set follow google-deepmind/formal-conjectures
 (FormalConjectures/ErdosProblems/849.lean, commit e688457d92e4b8e29c5b1d9929df72c01d00191a),
 licensed under Apache-2.0.
+
+Erdos849/Bridge.lean includes an excerpt from
+https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/ErdosProblems/849.lean
+Copyright 2025 The Formal Conjectures Authors. Apache License 2.0 (see LICENSE).
+The set expression from erdos_849 is named rows here. Upstream opens Nat.
+Imports and namespace adapted for this standalone project. Transfer theorems added.
+Original file SHA-256: 8e2de93a91159134e249e35b16367ab92ede9f159ad74a90506b58839d5138ba

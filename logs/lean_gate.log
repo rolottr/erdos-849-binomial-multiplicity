@@ -1,8 +1,16 @@
-Host check OK: some=0.08, full=0.03, MemAvailable=34785720 kB
-PASS source scan (heuristic pre-filter; 6 files, local imports included)
-PASS lake build Erdos849.Main
+PASS source scan (heuristic pre-filter; 8 files, local imports included)
+PASS lake build Erdos849 Erdos849.Bridge
 PASS pinned packages (lake-manifest.json)
-PASS kernel replay (leanchecker) Erdos849.Basic Erdos849.InfiniteFamilies Erdos849.Main Erdos849.SmallCases Erdos849.UpperBound Erdos849.Witnesses
+PASS kernel replay (leanchecker) Erdos849 Erdos849.Basic Erdos849.Bridge Erdos849.InfiniteFamilies Erdos849.Main Erdos849.SmallCases Erdos849.UpperBound Erdos849.Witnesses
+PASS axioms Erdos849.FC.rows_eq: [] (out-of-band audit)
+PASS axioms Erdos849.FC.realize: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos849.FC.log_two: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos849.FC.log_three: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos849.FC.four: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos849.FC.minimal: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos849.FC.infinitely_many_one: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos849.FC.infinitely_many_two: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos849.FC.infinitely_many_at_least_three: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
 PASS axioms Erdos849.erdos_849_le_four: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
 PASS axioms Erdos849.repSet_two: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
 PASS axioms Erdos849.repSet_six: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
@@ -14,6 +22,7 @@ PASS axioms Erdos849.repSet_subset_cutoff: ['Classical.choice', 'Quot.sound', 'p
 PASS axioms Erdos849.repSet_eq_finset: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
 PASS axioms Erdos849.repSet_finite: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
 PASS axioms Erdos849.choose_strictMono_half: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos849.choose_strictMono_row: ['Quot.sound', 'propext'] (out-of-band audit)
 PASS axioms Erdos849.pairSet_antitone_row: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
 PASS axioms Erdos849.repSet_ncard_eq_pairSet_ncard: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
 PASS axioms Erdos849.repSet_ncard_eq_colSet_ncard: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
@@ -28,6 +37,15 @@ PASS axioms Erdos849.lind_choose_eq: ['Classical.choice', 'Quot.sound', 'propext
 PASS axioms Erdos849.lind_mult_ge_three: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
 PASS axioms Erdos849.infinite_mult_ge_three: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
 PASS axioms Erdos849.repSet_defeq_upstream: [] (out-of-band audit)
+PASS axioms Erdos849.witness_zero_ncard: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos849.witness_one_ncard: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos849.witness_cutoff_3003: ['Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos849.witness_prime_five: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos849.witness_prime_five_choose_two: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos849.witness_prime_five_succ_choose_two: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
 PASS axioms Erdos849.witness_lind_one: ['propext'] (out-of-band audit)
+PASS axioms Erdos849.witness_lind_two: [] (out-of-band audit)
+PASS axioms Erdos849.witness_le_four_nonvacuous: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
+PASS axioms Erdos849.witness_log_bounds_3003: ['Classical.choice', 'Quot.sound', 'propext'] (out-of-band audit)
 INFO statement fidelity: not kernel-checked (no --bridge)
 RESULT: PASS

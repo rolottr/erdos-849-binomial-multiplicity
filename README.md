@@ -1,54 +1,88 @@
-# Erdős Problem #849 — Lean 4 Partial Formalization and Bounded Collision Searches
+# Erdős #849 · Known binomial multiplicities in Lean
 
-Partial formalization and bounded computational study for [Erdős Problem #849](https://www.erdosproblems.com/849) (Singmaster's binomial-coefficient multiplicity problem), verified in Lean 4 (`v4.34.1`, Mathlib `v4.34.1`) with zero `sorry`, `admit`, `native_decide`, or custom axioms.
+**Scope correction, 20 December 2026.** As [review ks2v5z](https://erdosproblemaday.com/submission/ks2v5z) observes, these are classical partial results. The contribution is a Lean formalization, now with an explicit bridge to the Formal Conjectures row set. The tracker independently enumerated coefficients through $10^{12}$. The larger searches below are exploratory.
 
-**Author:** Nicolas Fernando Martini (`nmartini.dev@gmail.com`)  
-**Upstream target:** `google-deepmind/formal-conjectures` — `FormalConjectures/ErdosProblems/849.lean` at commit `e688457d92e4b8e29c5b1d9929df72c01d00191a`  
-**Status:** Partial result (the general realization statement for $t \ge 5$ and Singmaster's conjecture remain open).
+For [Erdős #849](https://www.erdosproblems.com/849) we count **distinct rows** $n$ admitting $1 ≤ k$ and $2k ≤ n$ with $\binom{n}{k}=a$. Write $M(a)$ for this count. Symmetric positions count once and the outside edges are excluded. For example, $M(3003)=4$ from rows 14, 15, 78 and 3003.
 
 ## What Is Proved in Lean 4
 
 1. **Structural Foundations (`Erdos849.Basic`):** Strict monotonicity on rows (`choose_strictMono_half`) and columns (`choose_strictMono_row`), anti-monotonicity of representations (`pairSet_antitone_row`), exact finiteness (`repSet_subset_cutoff`, `repSet_eq_finset`, `repSet_finite`), and bijections equating row, pair, and column cardinalities (`repSet_ncard_eq_pairSet_ncard`, `repSet_ncard_eq_colSet_ncard`).
-2. **Singmaster Logarithmic Upper Bounds (`Erdos849.UpperBound`):** `(repSet a).ncard ≤ Nat.log 2 a` and `(repSet a).ncard ≤ 1 + Nat.log 3 (a / 2)`.
+2. **Elementary Logarithmic Upper Bounds (`Erdos849.UpperBound`):** `(repSet a).ncard ≤ Nat.log 2 a` and `(repSet a).ncard ≤ 1 + Nat.log 3 (a / 2)`.
 3. **Exact Realization for $1 \le t \le 4$ and Minimality of $3003$ (`Erdos849.SmallCases`):** `erdos_849_le_four` matches the target set and conclusion of `FormalConjectures/ErdosProblems/849.lean` for $1 \le t \le 4$ (via $a \in \{2, 6, 120, 3003\}$); `ncard_le_three_of_lt_3003` proves $3003$ is the least integer with half-triangle multiplicity $\ge 4$.
-4. **Infinite Families (`Erdos849.InfiniteFamilies`):** Infinitely many integers of exact multiplicity $1$ (`infinite_mult_eq_one`, primes $p$), exact multiplicity $2$ (`infinite_mult_eq_two`, $\binom{p}{2}$ and $\binom{p+1}{2}$ for primes $p \ge 5$), and multiplicity $\ge 3$ (`lind_choose_eq`, `lind_mult_ge_three`, `infinite_mult_ge_three`, Lind's Fibonacci family).
+4. **Infinite Families (`Erdos849.InfiniteFamilies`):** Infinitely many integers of exact multiplicity $1$ (`infinite_mult_eq_one`, primes $p$), exact multiplicity $2$ (`infinite_mult_eq_two`, $\binom{p}{2}$ and $\binom{p+1}{2}$ for primes $p \ge 5$), and multiplicity $\ge 3$ (`lind_choose_eq`, `lind_mult_ge_three`, `infinite_mult_ge_three`, the Lind–Singmaster Fibonacci family).
 5. **Non-Vacuity Witnesses (`Erdos849.Witnesses`):** `repSet_defeq_upstream` plus nine concrete non-vacuity theorems (`witness_*`).
 
-## Bounded Computational Results (Single-Program Searches)
+## Formal Conjectures bridge
 
-Write $M(a)$ for the half-triangle multiplicity $|\{n : \exists k \ge 1,\; 2k \le n,\; \binom{n}{k} = a\}|$. All bounds below come from our single-program C/Python scripts (`search/`, `logs/`) and are computational evidence conditional on those logged runs:
+[`Erdos849/Bridge.lean`](Erdos849/Bridge.lean) names the set expression from `Erdos849.erdos_849` in the namespace `Erdos849.FC`. Here `open Nat` has the same effect as upstream.
 
-- **Exact `u128` multi-column min-heap (`search/search_849_heap.c`, `logs/heap_k4_1e34.log`, `logs/heap_k5_1e37.log`):**
-  - $k_{\min} = 4$, $a \le 10^{34}$: 718,121,437 entries popped (through column 58); $3003$ is the unique value with $M(a) \ge 4$ in this range.
-  - $k_{\min} = 5$, $a \le 10^{37}$: 70,755,921 entries popped (through column 63); no value with $M(a) \ge 5$ exists for $a \le 10^{37}$.
-- **Exact small-degree offset scan (`search/search_849_de.c`, `logs/de_search.log`):** Positive offsets $(d, e)$ with $d + e \in \{3, 4, 5\}$ scanned exhaustively in exact `u128` arithmetic through rows $10^8$, $2 \cdot 10^7$, and $5 \cdot 10^6$ respectively; sole hit is $\binom{6}{1} = \binom{4}{2}$.
-- **Lucas-theorem root sieve on Lind's family (`search/search_849_lind.py`):** Excludes collisions in columns $r = 2,\dots,16$ for Lind indices $i = 2,\dots,28$ (405 pairs; moduli $< 3.317 \times 10^{24}$ covered by Sorenson–Webster 13-base deterministic Miller–Rabin through base 41).
+```lean
+def rows (a : ℕ) : Set ℕ :=
+  {n : ℕ | ∃ k ≥ 1, 2 * k ≤ n ∧ choose n k = a}
 
-## What Is Not Claimed
+theorem rows_eq (a : ℕ) : rows a = Erdos849.repSet a := rfl
 
-- General realization for $t \ge 5$ and Singmaster's bounded-multiplicity conjecture remain open.
-- **Uniqueness of $3003$ above $10^{34}$ is not claimed:** the $a \le 10^{37}$ run uses $k_{\min} = 5$, so a value with $M(a) = 4$ using only columns $1$–$4$ would escape it.
-- Higher-degree offset scans ($d + e > 5$ in `search_849_de.c`) use floating-point log bracketing; completeness is not formally certified and is not claimed.
-- The Lind index $i = 2..40$ run (`logs/lind_sieve_i40_r16.log`) uses 20-base Miller–Rabin without Lucas primality tests or certificates; above $i = 29$ ($n_i - k_i > 3.317 \times 10^{24}$) those exclusions are probabilistic only, and columns outside $2..16$ are untested.
-- No kernel `--bridge` import against the upstream `formal-conjectures` repository is bundled; statement alignment was checked by independent blind review.
+theorem realize (t : ℕ) (ht : 1 ≤ t) (h4 : t ≤ 4) :
+    ∃ a : ℕ, (rows a).ncard = t :=
+  Erdos849.erdos_849_le_four t ht h4
+```
 
-## Prior Work & Credits
+The same module transfers both natural-number logarithmic bounds, the count at 3003 and its minimality, and the three infinite families. The third family has multiplicity **at least** three. Finiteness of every row set follows from `repSet_finite`.
 
-This repository formalizes classical results in Lean 4 alongside bounded computations; it makes no priority claim on Lind's family or the classical $3003$ example:
+## What is not claimed
 
-- Singmaster (1971), Lind (1968), Abbott–Erdős–Hanson (1974), Kane (2007).
-- [OEIS A003015](https://oeis.org/A003015) and [OEIS A003016](https://oeis.org/A003016).
-- `erdosproblemaday.com` report for #849 (2026-07-27), checking $\binom{n}{2}$ for $4 \le n \le 10^{32}$ (note that the heap here bounds the coefficient $a$ across all columns rather than a triangular-number row parameter).
-- `google-deepmind/formal-conjectures` issue #975 and closed PR #2963 (which addressed `variants.known_result`).
+Realization for $t ≥ 5$ remains open. Neither the general realization question nor Singmaster's separate bounded-multiplicity conjecture is settled. We claim no mathematical priority or exhaustive bound from the search logs.
 
-## Verification
+## Prior work checked 20 December 2026
 
-Requires `elan` (toolchain pinned in `lean-toolchain`) and Python 3:
+- Singmaster (1971) gave logarithmic bounds. [Abbott, Erdős and Hanson (1974)](https://combinatorica.hu/~p_erdos/1974-23.pdf) discuss stronger estimates and the classical 3003 example in the full triangle. Kane (2007) further studied upper bounds.
+- [Lind (1968)](https://www.fq.math.ca/Scanned/6-3/lind.pdf) and [Singmaster (1975)](https://www.fq.math.ca/Scanned/13-4/singmaster.pdf) give the Fibonacci construction. See also [A003015](https://oeis.org/A003015) and [A003016](https://oeis.org/A003016).
+- The [July tracker report](https://erdosproblemaday.com/report/849) discusses Blokhuis, Brouwer and de Weger's work on collisions and checks triangular-number collisions with columns 7 and 9 through 107 up to a triangular row cutoff of $10^{32}$. Our heap uses a coefficient cutoff. [FC PR 2963](https://github.com/google-deepmind/formal-conjectures/pull/2963) addressed a known-result variant.
 
-```bash
+## Exploratory searches
+
+The [December review](https://erdosproblemaday.com/submission/ks2v5z) found only 3003 with $M(a) ≥ 4$ through $a ≤ 10^{12}$. It did not rerun our two large heap scans, offset scan or full Lucas sieve. These single-program logs depend on the implementations, arithmetic and execution environment. None is used by Lean.
+
+| Heap run | Entries popped | Observation in the log |
+| --- | ---: | --- |
+| [Columns from 4, $a ≤ 10^{34}$](logs/heap_k4_1e34.log) | 718,121,437 | Only 3003 reported with $M(a) ≥ 4$ |
+| [Columns from 5, $a ≤ 10^{37}$](logs/heap_k5_1e37.log) | 70,755,921 | No hit with $M(a) ≥ 5$ |
+
+The lower columns are tested separately against heap values. Each fixed column contributes at most one row, so a value with multiplicity at least five must appear in some column at least five. The second run can miss a multiplicity-four value confined to columns 1–4. It does not extend the first observation to $10^{37}$. To repeat the two exploratory runs on a compiler with unsigned 128-bit support, compare the HIT lines and counts, ignoring elapsed time.
+
+```sh
+cc -O3 search/search_849_heap.c -lm -o /tmp/heap849
+/tmp/heap849 --self-test
+/tmp/heap849 4 34 3
+/tmp/heap849 5 37 3
+```
+
+The [offset scan](logs/de_search.log) reports one hit for positive offsets with $d+e=3,4,5$ (row limits $10^8$, $2 \cdot 10^7$, $5 \cdot 10^6$ respectively), $\binom61=\binom42$. Higher degrees use floating-point bracketing. The [Lucas sieve](logs/lind_sieve_i28_r16.log) reports exclusions for Lind indices 2–28 and columns 2–16. Beyond the deterministic primality range, the extended run depends on probable primes.
+
+## How to verify
+
+Use Python 3.10+ and elan. On a new machine, `lake exe cache get` can fetch prebuilt Mathlib dependencies before the check. Lean and Mathlib are pinned to v4.34.1. From a clean checkout run
+
+```sh
 bash verify.sh
 ```
 
-`verify.sh` runs `scripts/lean_gate.py` (source scan, `lake build Erdos849.Main`, `lake-manifest.json` pin check, `leanchecker` replay of all 6 modules, and out-of-band axiom audit on all 36 listed theorems including `choose_strictMono_row` and all `witness_*` declarations) followed by `checks/849_check.py` and `search/search_849_lind.py --self-test`.
+This builds the root and bridge, checks dependency pins, replays local modules, audits the named theorems including all transfers, and runs the Python checks and Lind sieve self-test. Look for `RESULT: PASS` and exit code 0. For a fresh replay including dependencies run `lake env leanchecker --fresh Erdos849` after verification.
 
-Licensed under Apache-2.0 (`LICENSE`). See `NOTICE` and `CITATION.cff`.
+Compare the excerpt with the [pinned Apache-2.0 source](https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/ErdosProblems/849.lean) using the following optional check.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/google-deepmind/formal-conjectures/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/ErdosProblems/849.lean -o /tmp/fc849.lean
+echo '8e2de93a91159134e249e35b16367ab92ede9f159ad74a90506b58839d5138ba  /tmp/fc849.lean' | shasum -a 256 -c -
+grep -F "{n : ℕ | ∃ k ≥ 1, 2 * k ≤ n ∧ choose n k = a}" /tmp/fc849.lean Erdos849/Bridge.lean
+```
+
+The source comparison above checks the extraction. Lean checks the definitional equality and partial transfers. The gate log reports `INFO statement fidelity: not kernel-checked (no --bridge)` for the unrestricted question. The gate's `--bridge-target` mode would require a matching upstream theorem. The upstream question is unrestricted, so we audit the transfer declarations individually.
+
+**Evidence** · `checked_by: lean` · `settles: upstream-range` · `novelty: known-proof-formalization`. The companion searches remain outside this assessment.
+
+## AI involvement
+
+Nicolas Fernando Martini (rolottr) is the author. Gemini Neon worked on the original project and Codex gpt-6.3-astra reviewed it. GLM 5.4 also checked the original statements. Codex gpt-6.3-astra prepared these corrections and bridges. Gemini 4 Neon independently translated the proposed statements. GLM 5.4 examined the Lean transfers in a blind review. No human mathematical review is claimed.
+
+Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for attribution and extraction details.
